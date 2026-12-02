@@ -116,7 +116,11 @@ class _StreetViewState extends ConsumerState<StreetView>
     final gameState = ref.watch(gameControllerProvider);
 
     ref.listen(gameControllerProvider, (previous, next) {
-      if (next.isExploding && !(previous?.isExploding ?? false)) {
+      final carJustExploded =
+          next.isExploding && !(previous?.isExploding ?? false);
+      final weberJustExploded =
+          next.isWeberExploding && !(previous?.isWeberExploding ?? false);
+      if (carJustExploded || weberJustExploded) {
         if (ref.read(soundControllerProvider)) {
           ref.read(audioServiceProvider).playExplosion();
         }
@@ -292,6 +296,21 @@ class _StreetViewState extends ConsumerState<StreetView>
                         ),
                       );
                     },
+                  ),
+
+                // 4. Weber Damage Explosion Overlay (keeps Weber visible underneath)
+                if (gameState.isWeberExploding)
+                  Positioned(
+                    left: 14 + (weberSize / 2) - (carSize * 1.25),
+                    bottom: weberMargin - (carSize * 0.8),
+                    child: IgnorePointer(
+                      child: Image.asset(
+                        explosionSpriteAsset,
+                        key: ValueKey('weber_exp_${gameState.hp}'),
+                        height: carSize * 2.5,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                   ),
               ],
             ),

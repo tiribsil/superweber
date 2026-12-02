@@ -45,7 +45,12 @@ class GameController extends Notifier<GameState> {
   void _startTimer() {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(milliseconds: 5000), (timer) {
-      if (state.isGameOver || state.isExploding) return;
+      if (state.isGameOver ||
+          state.isExploding ||
+          state.isWeberExploding ||
+          state.isMindDimmed) {
+        return;
+      }
 
       final newTime = state.timeRemaining - 5;
       if (newTime <= 0) {
@@ -57,16 +62,36 @@ class GameController extends Notifier<GameState> {
   }
 
   void _handleCarHitWeber() {
-    final newHp = state.hp - 1;
-    if (newHp <= 0) {
-      state = state.copyWith(hp: 0, isGameOver: true, timeRemaining: 0);
-      _timer?.cancel();
-      _saveScoreToCloud();
-    } else {
-      // Lose 1 HP and spawn next car
-      state = state.copyWith(hp: newHp);
-      _spawnNextCar();
-    }
+    state = state.copyWith(
+      isMindDimmed: true,
+      clearError: true,
+    );
+
+    Timer(const Duration(milliseconds: 1500), () {
+      if (_isDisposed) return;
+      final newHp = state.hp - 1;
+      state = state.copyWith(
+        hp: newHp < 0 ? 0 : newHp,
+        isWeberExploding: true,
+      );
+
+      Timer(const Duration(milliseconds: 1100), () {
+        if (_isDisposed) return;
+        if (state.hp <= 0) {
+          state = state.copyWith(
+            hp: 0,
+            isGameOver: true,
+            isWeberExploding: false,
+            isMindDimmed: false,
+            timeRemaining: 0,
+          );
+          _timer?.cancel();
+          _saveScoreToCloud();
+        } else {
+          _spawnNextCar();
+        }
+      });
+    });
   }
 
   List<int> _generateUnsolvedDigits() {
@@ -92,6 +117,7 @@ class GameController extends Notifier<GameState> {
       timeRemaining: customTimeRemaining ?? GameState.defaultCarDuration,
       totalTime: GameState.defaultCarDuration,
       isExploding: false,
+      isWeberExploding: false,
       isMindDimmed: false,
       clearError: true,
       evaluation: MathEvaluator.evaluate(
@@ -112,7 +138,12 @@ class GameController extends Notifier<GameState> {
     int? insertIndex,
   }) {
     if (slotIndex < 0 || slotIndex >= 5) return false;
-    if (state.isGameOver || state.isExploding) return false;
+    if (state.isGameOver ||
+        state.isExploding ||
+        state.isWeberExploding ||
+        state.isMindDimmed) {
+      return false;
+    }
 
     // Build speculative slots
     final newSlots = state.slots
@@ -160,7 +191,12 @@ class GameController extends Notifier<GameState> {
   void removeOperatorFromSlot(int slotIndex, int tokenIndex) {
     if (slotIndex < 0 || slotIndex >= 5) return;
     if (tokenIndex < 0 || tokenIndex >= state.slots[slotIndex].length) return;
-    if (state.isGameOver || state.isExploding) return;
+    if (state.isGameOver ||
+        state.isExploding ||
+        state.isWeberExploding ||
+        state.isMindDimmed) {
+      return;
+    }
 
     final newSlots = state.slots
         .map((s) => List<OperatorToken>.from(s))
@@ -194,7 +230,12 @@ class GameController extends Notifier<GameState> {
   }
 
   void skipPlate() {
-    if (state.isGameOver || state.isExploding) return;
+    if (state.isGameOver ||
+        state.isExploding ||
+        state.isWeberExploding ||
+        state.isMindDimmed) {
+      return;
+    }
 
     final threshold = state.totalTime * 0.25;
 

@@ -14,6 +14,7 @@ class GameState {
   final double totalTime;
   final bool isGameOver;
   final bool isExploding;
+  final bool isWeberExploding;
   final bool isMindDimmed;
   final EvaluationResult evaluation;
   final Set<String> solvedPlates;
@@ -29,6 +30,7 @@ class GameState {
     required this.totalTime,
     required this.isGameOver,
     required this.isExploding,
+    this.isWeberExploding = false,
     required this.isMindDimmed,
     required this.evaluation,
     required this.solvedPlates,
@@ -87,6 +89,7 @@ class GameState {
     double? totalTime,
     bool? isGameOver,
     bool? isExploding,
+    bool? isWeberExploding,
     bool? isMindDimmed,
     EvaluationResult? evaluation,
     Set<String>? solvedPlates,
@@ -103,6 +106,7 @@ class GameState {
       totalTime: totalTime ?? this.totalTime,
       isGameOver: isGameOver ?? this.isGameOver,
       isExploding: isExploding ?? this.isExploding,
+      isWeberExploding: isWeberExploding ?? this.isWeberExploding,
       isMindDimmed: isMindDimmed ?? this.isMindDimmed,
       evaluation: evaluation ?? this.evaluation,
       solvedPlates: solvedPlates ?? this.solvedPlates,
