@@ -25,6 +25,7 @@ class LoginScreen extends ConsumerWidget {
 
   static const String weberShadowAsset = 'assets/weber_sombra.png';
   static const String borboletasAsset = 'assets/borboletas.png';
+  static const String titleAsset = 'assets/title.png';
   static const String googleClientId =
       '744416865405-ivq2j65iqksmhhofe225r1smdnvg8c5h.apps.googleusercontent.com';
 
@@ -124,32 +125,37 @@ class LoginScreen extends ConsumerWidget {
             ),
           ),
 
-          // 3. Top Header: Title
+          // 3. Top Header: Title Image (color-inverted in dark mode)
           Positioned(
-            top: isMobile ? 24 : 70 * scale,
+            top: isMobile ? 24 : 56 * scale,
             left: 20,
             right: 20,
             child: SafeArea(
               bottom: false,
               child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    l10n.appTitle,
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.gaegu(
-                      fontSize: isMobile ? 64 : 120 * scale,
-                      letterSpacing: 2.5 * scale,
-                      color: const Color.fromARGB(255, 255, 226, 255),
-                      fontWeight: FontWeight.w900,
-                      shadows: [
-                        Shadow(
-                          offset: const Offset(3, 4),
-                          blurRadius: 10,
-                          color: Colors.black.withValues(alpha: 0.3),
-                        ),
-                      ],
-                    ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isMobile ? screenSize.width * 0.85 : 680 * scale,
+                    maxHeight: isMobile ? 100 : 170 * scale,
+                  ),
+                  child: Builder(
+                    builder: (context) {
+                      final titleImage = Image.asset(
+                        titleAsset,
+                        fit: BoxFit.contain,
+                        semanticLabel: l10n.appTitle,
+                      );
+                      if (!isDark) return titleImage;
+                      return ColorFiltered(
+                        colorFilter: const ColorFilter.matrix([
+                          -1, 0, 0, 0, 255, //
+                          0, -1, 0, 0, 255, //
+                          0, 0, -1, 0, 255, //
+                          0, 0, 0, 1, 0, //
+                        ]),
+                        child: titleImage,
+                      );
+                    },
                   ),
                 ),
               ),
