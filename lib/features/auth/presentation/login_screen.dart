@@ -127,7 +127,7 @@ class LoginScreen extends ConsumerWidget {
 
           // 3. Top Header: Title Image (color-inverted in dark mode)
           Positioned(
-            top: isMobile ? 10 : 20 * scale,
+            top: 5 * scale,
             left: 12,
             right: 12,
             child: SafeArea(
