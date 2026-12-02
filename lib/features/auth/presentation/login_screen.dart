@@ -127,16 +127,18 @@ class LoginScreen extends ConsumerWidget {
 
           // 3. Top Header: Title Image (color-inverted in dark mode)
           Positioned(
-            top: isMobile ? 24 : 56 * scale,
-            left: 20,
-            right: 20,
+            top: isMobile ? 16 : 36 * scale,
+            left: 12,
+            right: 12,
             child: SafeArea(
               bottom: false,
               child: Center(
                 child: ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: isMobile ? screenSize.width * 0.85 : 680 * scale,
-                    maxHeight: isMobile ? 100 : 170 * scale,
+                    maxWidth: isMobile
+                        ? screenSize.width * 0.95
+                        : math.min(1360 * scale, screenSize.width * 0.95),
+                    maxHeight: isMobile ? 200 : 340 * scale,
                   ),
                   child: Builder(
                     builder: (context) {
