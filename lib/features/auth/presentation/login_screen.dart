@@ -5,10 +5,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../../core/audio/sound_controller.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../game/domain/models/difficulty_level.dart';
+import '../../records/data/firestore_service.dart';
+
+class _LanguageOption {
+  final String code;
+  final String flag;
+  final String name;
+  const _LanguageOption(this.code, this.flag, this.name);
+}
 
 class LoginScreen extends ConsumerWidget {
   const LoginScreen({super.key});
@@ -17,6 +27,39 @@ class LoginScreen extends ConsumerWidget {
   static const String borboletasAsset = 'assets/borboletas.png';
   static const String googleClientId =
       '744416865405-ivq2j65iqksmhhofe225r1smdnvg8c5h.apps.googleusercontent.com';
+
+  static const List<_LanguageOption> _supportedLanguages = [
+    _LanguageOption('ar', '🇸🇦', 'العربية'),
+    _LanguageOption('bn', '🇧🇩', 'বাংলা'),
+    _LanguageOption('zh', '🇨🇳', '中文 (普通话)'),
+    _LanguageOption('de', '🇩🇪', 'Deutsch'),
+    _LanguageOption('en', '🇺🇸', 'English'),
+    _LanguageOption('fil', '🇵🇭', 'Filipino'),
+    _LanguageOption('fr', '🇫🇷', 'Français'),
+    _LanguageOption('hi', '🇮🇳', 'हिन्दी'),
+    _LanguageOption('id', '🇮🇩', 'Bahasa Indonesia'),
+    _LanguageOption('it', '🇮🇹', 'Italiano'),
+    _LanguageOption('jv', '🇮🇩', 'Basa Jawa'),
+    _LanguageOption('ja', '🇯🇵', '日本語'),
+    _LanguageOption('ko', '🇰🇷', '한국어'),
+    _LanguageOption('ml', '🇮🇳', 'മലയാളം'),
+    _LanguageOption('pa', '🇵🇰', 'ਪੰਜਾਬੀ'),
+    _LanguageOption('pl', '🇵🇱', 'Polski'),
+    _LanguageOption('pt', '🇧🇷', 'Português'),
+    _LanguageOption('ru', '🇷🇺', 'Русский'),
+    _LanguageOption('es', '🇪🇸', 'Español'),
+    _LanguageOption('ta', '🇮🇳', 'தமிழ்'),
+    _LanguageOption('tr', '🇹🇷', 'Türkçe'),
+    _LanguageOption('ur', '🇵🇰', 'اردو'),
+    _LanguageOption('vi', '🇻🇳', 'Tiếng Việt'),
+  ];
+
+  static _LanguageOption _currentLanguageOption(String code) {
+    return _supportedLanguages.firstWhere(
+      (opt) => opt.code == code,
+      orElse: () => const _LanguageOption('en', '🇺🇸', 'English'),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -113,75 +156,95 @@ class LoginScreen extends ConsumerWidget {
             ),
           ),
 
-          // 4. Buttons Section: Centered on mobile, center-right on web
+          // 4. Main Content: Buttons + Public Leaderboard (Responsive for Mobile & Web)
           SafeArea(
-            child: Align(
-              alignment: isMobile
-                  ? const Alignment(0, 0.45)
-                  : const Alignment(0.65, 0.15),
-              child: SingleChildScrollView(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: isMobile ? 500 : 500 * scale),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Play Button (Abre o diálogo de autenticação)
-                      _CuteMenuButton(
-                        scale: scale,
-                        icon: Icons.play_arrow_rounded,
-                        title: l10n.play,
-                        backgroundColor:
-                            const Color.fromARGB(255, 255, 146, 209),
-                        foregroundColor: Colors.white,
-                        onPressed: () => _showLoginDialog(
-                          context,
-                          emailProvider,
-                          googleProvider,
-                          l10n,
-                        ),
-                      ),
-                      SizedBox(height: isMobile ? 14 : 24 * scale),
-
-                      // Language Button
-                      _CuteMenuButton(
-                        scale: scale,
-                        icon: Icons.language_rounded,
-                        title: l10n.selectLanguage,
-                        backgroundColor:
-                            const Color.fromARGB(255, 255, 146, 209),
-                        foregroundColor: Colors.white,
-                        valueBadge: themeState.locale.languageCode == 'en'
-                            ? '🇺🇸 English'
-                            : '🇧🇷 Português',
-                        onPressed: () => _showLanguageDialog(
-                          context,
-                          ref,
-                          themeState.locale.languageCode,
-                          l10n,
-                        ),
-                      ),
-                      SizedBox(height: isMobile ? 14 : 24 * scale),
-
-                      // Sound Button
-                      _CuteMenuButton(
-                        scale: scale,
-                        icon: soundEnabled
-                            ? Icons.volume_up_rounded
-                            : Icons.volume_off_rounded,
-                        title: l10n.sound,
-                        backgroundColor:
-                            const Color.fromARGB(255, 255, 146, 209),
-                        foregroundColor: Colors.white,
-                        valueBadge: soundEnabled ? l10n.soundOn : l10n.soundOff,
-                        onPressed: () => soundNotifier.toggle(),
-                      ),
-                    ],
-                  ),
-                ),
+            child: Padding(
+              padding: EdgeInsets.only(
+                top: isMobile ? 105 : 190 * scale,
+                bottom: isMobile ? 64 : 60 * scale,
+                left: isMobile ? 16 : 36 * scale,
+                right: isMobile ? 16 : 36 * scale,
               ),
+              child: isMobile
+                  ? SingleChildScrollView(
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 500),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              _buildMenuButtons(
+                                context,
+                                ref,
+                                l10n,
+                                themeState.locale.languageCode,
+                                soundEnabled,
+                                soundNotifier,
+                                emailProvider,
+                                googleProvider,
+                                scale,
+                                isMobile,
+                              ),
+                              const SizedBox(height: 18),
+                              _PublicLeaderboardCard(
+                                l10n: l10n,
+                                scale: scale,
+                                maxHeight: 340,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+                  : Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 5,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: 520 * scale.clamp(0.85, 1.15),
+                                maxHeight: screenSize.height * 0.62,
+                              ),
+                              child: _PublicLeaderboardCard(
+                                l10n: l10n,
+                                scale: scale,
+                                maxHeight: screenSize.height * 0.6,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 28 * scale),
+                        Expanded(
+                          flex: 5,
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: SingleChildScrollView(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: 500 * scale,
+                                ),
+                                child: _buildMenuButtons(
+                                  context,
+                                  ref,
+                                  l10n,
+                                  themeState.locale.languageCode,
+                                  soundEnabled,
+                                  soundNotifier,
+                                  emailProvider,
+                                  googleProvider,
+                                  scale,
+                                  isMobile,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
             ),
           ),
 
@@ -224,6 +287,66 @@ class LoginScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildMenuButtons(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    String currentLangCode,
+    bool soundEnabled,
+    SoundController soundNotifier,
+    fb_auth.EmailAuthProvider emailProvider,
+    GoogleProvider googleProvider,
+    double scale,
+    bool isMobile,
+  ) {
+    final currentLang = _currentLanguageOption(currentLangCode);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _CuteMenuButton(
+          scale: scale,
+          icon: Icons.play_arrow_rounded,
+          title: l10n.play,
+          backgroundColor: const Color.fromARGB(255, 255, 146, 209),
+          foregroundColor: Colors.white,
+          onPressed: () => _showLoginDialog(
+            context,
+            emailProvider,
+            googleProvider,
+            l10n,
+          ),
+        ),
+        SizedBox(height: isMobile ? 12 : 20 * scale),
+        _CuteMenuButton(
+          scale: scale,
+          icon: Icons.language_rounded,
+          title: l10n.selectLanguage,
+          backgroundColor: const Color.fromARGB(255, 255, 146, 209),
+          foregroundColor: Colors.white,
+          valueBadge: '${currentLang.flag} ${currentLang.name}',
+          onPressed: () => _showLanguageDialog(
+            context,
+            ref,
+            currentLangCode,
+            l10n,
+          ),
+        ),
+        SizedBox(height: isMobile ? 12 : 20 * scale),
+        _CuteMenuButton(
+          scale: scale,
+          icon: soundEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+          title: l10n.sound,
+          backgroundColor: const Color.fromARGB(255, 255, 146, 209),
+          foregroundColor: Colors.white,
+          valueBadge: soundEnabled ? l10n.soundOn : l10n.soundOff,
+          onPressed: () => soundNotifier.toggle(),
+        ),
+      ],
     );
   }
 
@@ -531,33 +654,33 @@ class LoginScreen extends ConsumerWidget {
           children: [
             Icon(Icons.language_rounded, color: theme.colorScheme.primary),
             const SizedBox(width: 10),
-            Text(l10n.selectLanguage,
-                style: const TextStyle(fontWeight: FontWeight.bold)),
+            Expanded(
+              child: Text(
+                l10n.selectLanguage,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
           ],
         ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _CuteOptionTile(
-              label: l10n.portuguese,
-              emoji: '🇧🇷',
-              isSelected: currentLang == 'pt',
-              onTap: () {
-                themeNotifier.setLocale(const Locale('pt', 'BR'));
-                Navigator.of(dialogCtx).pop();
-              },
-            ),
-            const SizedBox(height: 10),
-            _CuteOptionTile(
-              label: l10n.english,
-              emoji: '🇺🇸',
-              isSelected: currentLang == 'en',
-              onTap: () {
-                themeNotifier.setLocale(const Locale('en', 'US'));
-                Navigator.of(dialogCtx).pop();
-              },
-            ),
-          ],
+        content: SizedBox(
+          width: 360,
+          height: 420,
+          child: ListView.separated(
+            itemCount: _supportedLanguages.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 8),
+            itemBuilder: (ctx, index) {
+              final lang = _supportedLanguages[index];
+              return _CuteOptionTile(
+                label: lang.name,
+                emoji: lang.flag,
+                isSelected: currentLang == lang.code,
+                onTap: () {
+                  themeNotifier.setLocale(Locale(lang.code));
+                  Navigator.of(dialogCtx).pop();
+                },
+              );
+            },
+          ),
         ),
       ),
     );
@@ -719,6 +842,191 @@ class _CuteOptionTile extends StatelessWidget {
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PublicLeaderboardCard extends ConsumerWidget {
+  final AppLocalizations l10n;
+  final double scale;
+  final double maxHeight;
+
+  const _PublicLeaderboardCard({
+    required this.l10n,
+    required this.scale,
+    required this.maxHeight,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final firestoreService = ref.watch(firestoreServiceProvider);
+
+    return DefaultTabController(
+      length: DifficultyLevel.values.length,
+      child: Container(
+        height: maxHeight,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface.withValues(alpha: 0.92),
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.14),
+              blurRadius: 16,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.emoji_events_rounded,
+                    color: Colors.amber,
+                    size: 24,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.leaderboardTitle,
+                      style: GoogleFonts.gaegu(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            TabBar(
+              isScrollable: true,
+              tabAlignment: TabAlignment.center,
+              labelStyle: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+              tabs: [
+                Tab(text: l10n.easy),
+                Tab(text: l10n.intermediate),
+                Tab(text: l10n.advanced),
+                Tab(text: l10n.hard),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                children: DifficultyLevel.values.map((diff) {
+                  return FutureBuilder<List<LeaderboardEntry>>(
+                    future: firestoreService.getLeaderboard(diff, limit: 10),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return Center(
+                          child: LoadingAnimationWidget.staggeredDotsWave(
+                            color: theme.colorScheme.primary,
+                            size: 36,
+                          ),
+                        );
+                      }
+
+                      final entries = snapshot.data ?? [];
+                      if (entries.isEmpty) {
+                        return Center(
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Text(
+                              l10n.leaderboardEmpty,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+
+                      return ListView.separated(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        itemCount: entries.length,
+                        separatorBuilder: (_, _) => const SizedBox(height: 6),
+                        itemBuilder: (context, index) {
+                          final entry = entries[index];
+                          final rank = index + 1;
+                          final medal = switch (rank) {
+                            1 => '🥇',
+                            2 => '🥈',
+                            3 => '🥉',
+                            _ => '#$rank',
+                          };
+                          final highlightColor = switch (rank) {
+                            1 => Colors.amber.withValues(alpha: 0.18),
+                            2 => Colors.blueGrey.withValues(alpha: 0.14),
+                            3 => Colors.deepOrange.withValues(alpha: 0.14),
+                            _ => theme.colorScheme.surfaceContainerHighest
+                                .withValues(alpha: 0.35),
+                          };
+
+                          return Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: highlightColor,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  width: 34,
+                                  child: Text(
+                                    medal,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: rank <= 3 ? 20 : 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    entry.displayName,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontWeight: rank <= 3
+                                          ? FontWeight.bold
+                                          : FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Text(
+                                  l10n.leaderboardPoints(entry.score),
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  );
+                }).toList(),
+              ),
+            ),
+          ],
         ),
       ),
     );

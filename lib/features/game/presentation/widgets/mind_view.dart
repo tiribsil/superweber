@@ -398,7 +398,7 @@ class _MindViewState extends ConsumerState<MindView> {
         final chipSize = ((maxWidth * 0.05).clamp(36.0, 52.0) * heightScale)
             .clamp(32.0, 64.0)
             .toDouble();
-        final compactActions = maxWidth < 380;
+        final compactActions = maxWidth < 450;
         final horizontalInset = maxWidth < 380 ? 8.0 : 16.0;
         final isDark = theme.brightness == Brightness.dark;
 
@@ -526,48 +526,64 @@ class _MindViewState extends ConsumerState<MindView> {
                             ),
 
                             // Actions: Skip plate (mandatory per spec rule 67) & Surrender (adjustment 9)
-                            if (compactActions)
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton.filledTonal(
-                                    tooltip: l10n.skip,
-                                    icon: const Icon(Icons.skip_next),
-                                    onPressed: () => gameNotifier.skipPlate(),
-                                  ),
-                                  IconButton.filledTonal(
-                                    tooltip: l10n.surrender,
-                                    style: IconButton.styleFrom(
-                                      foregroundColor: theme.colorScheme.error,
-                                    ),
-                                    icon: const Icon(Icons.flag_outlined),
-                                    onPressed: () => gameNotifier.surrender(),
-                                  ),
-                                ],
-                              )
-                            else
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  FilledButton.tonalIcon(
-                                    icon: const Icon(Icons.skip_next, size: 18),
-                                    label: Text(l10n.skip),
-                                    onPressed: () => gameNotifier.skipPlate(),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  FilledButton.tonalIcon(
-                                    style: FilledButton.styleFrom(
-                                      foregroundColor: theme.colorScheme.error,
-                                    ),
-                                    icon: const Icon(
-                                      Icons.flag_outlined,
-                                      size: 18,
-                                    ),
-                                    label: Text(l10n.surrender),
-                                    onPressed: () => gameNotifier.surrender(),
-                                  ),
-                                ],
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerRight,
+                                child: compactActions
+                                    ? Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton.filledTonal(
+                                            tooltip: l10n.skip,
+                                            icon: const Icon(Icons.skip_next),
+                                            onPressed: () =>
+                                                gameNotifier.skipPlate(),
+                                          ),
+                                          IconButton.filledTonal(
+                                            tooltip: l10n.surrender,
+                                            style: IconButton.styleFrom(
+                                              foregroundColor:
+                                                  theme.colorScheme.error,
+                                            ),
+                                            icon: const Icon(
+                                              Icons.flag_outlined,
+                                            ),
+                                            onPressed: () =>
+                                                gameNotifier.surrender(),
+                                          ),
+                                        ],
+                                      )
+                                    : Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          FilledButton.tonalIcon(
+                                            icon: const Icon(
+                                              Icons.skip_next,
+                                              size: 18,
+                                            ),
+                                            label: Text(l10n.skip),
+                                            onPressed: () =>
+                                                gameNotifier.skipPlate(),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          FilledButton.tonalIcon(
+                                            style: FilledButton.styleFrom(
+                                              foregroundColor:
+                                                  theme.colorScheme.error,
+                                            ),
+                                            icon: const Icon(
+                                              Icons.flag_outlined,
+                                              size: 18,
+                                            ),
+                                            label: Text(l10n.surrender),
+                                            onPressed: () =>
+                                                gameNotifier.surrender(),
+                                          ),
+                                        ],
+                                      ),
                               ),
+                            ),
                           ],
                         ),
                       ),
@@ -938,27 +954,26 @@ class _MindViewState extends ConsumerState<MindView> {
   ) {
     final theme = Theme.of(context);
     final latex = state.evaluation.latex;
+    final isSolved = state.evaluation.isSolved;
 
     final formulaFontSize = ((maxWidth * 0.05).clamp(16.0, 24.0) * heightScale)
         .clamp(14.0, 34.0)
         .toDouble();
     return Container(
-      constraints: BoxConstraints(maxWidth: maxWidth * 0.9),
-      margin: EdgeInsets.symmetric(horizontal: maxWidth * 0.05),
+      constraints: BoxConstraints(maxWidth: maxWidth * 0.92),
+      margin: EdgeInsets.symmetric(horizontal: maxWidth * 0.04),
       padding: EdgeInsets.symmetric(
-        horizontal: 16 * heightScale,
-        vertical: 12 * heightScale,
+        horizontal: 14 * heightScale,
+        vertical: 10 * heightScale,
       ),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(
-          alpha: 0.85,
-        ),
+        color: isSolved
+            ? Colors.green.withValues(alpha: 0.2)
+            : theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.88),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: state.evaluation.isSolved
-              ? Colors.greenAccent
-              : theme.colorScheme.outlineVariant,
-          width: state.evaluation.isSolved ? 2 : 1,
+          color: isSolved ? Colors.greenAccent : theme.colorScheme.outlineVariant,
+          width: isSolved ? 2.5 : 1,
         ),
       ),
       child: Column(
@@ -974,18 +989,40 @@ class _MindViewState extends ConsumerState<MindView> {
                 fontWeight: FontWeight.bold,
               ),
               mathStyle: MathStyle.display,
-              // onErrorFallback: (err) => Text(
-              //   latex,
-              //   style: TextStyle(
-              //     fontSize: formulaFontSize * 0.82,
-              //     color: theme.colorScheme.onSurface,
-              //     fontFamily: 'monospace',
-              //   ),
-              // ),
+              onErrorFallback: (err) => Text(
+                latex,
+                style: TextStyle(
+                  fontSize: formulaFontSize * 0.82,
+                  color: theme.colorScheme.onSurface,
+                  fontFamily: 'monospace',
+                ),
+              ),
             ),
           ),
-          if (state.evaluation.errorMessage != null &&
-              !state.evaluation.isSolved)
+          if (isSolved)
+            Padding(
+              padding: const EdgeInsets.only(top: 6.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.celebration_rounded,
+                    size: 16,
+                    color: Colors.green,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    '${state.evaluation.lhsValue?.toStringAsFixed(state.evaluation.lhsValue! % 1 == 0 ? 0 : 2) ?? ''} = ${state.evaluation.rhsValue?.toStringAsFixed(state.evaluation.rhsValue! % 1 == 0 ? 0 : 2) ?? ''}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: Colors.green,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else if (state.evaluation.errorMessage != null)
             Padding(
               padding: const EdgeInsets.only(top: 6.0),
               child: Text(
@@ -995,6 +1032,7 @@ class _MindViewState extends ConsumerState<MindView> {
                   color: theme.colorScheme.error,
                   fontWeight: FontWeight.w600,
                 ),
+                textAlign: TextAlign.center,
               ),
             ),
         ],

@@ -1,0 +1,60 @@
+
+- ao mostrar a equação em Latex, em uma divisão de n por m, use n/m ao invés de \frac{n}{m} pois o primeiro fica mais fácil de ver e de conectar com o número original.
+
+- o aplicativo deve se adaptar a telas de celular e à web. Muitos dos trabalhos entregues **não** estão adaptados. 
+
+- você deve obedecer as características dadas abaixo também, que são características de um novo aplicativo (no lugar de melhorar o primeiro trabalho).
+
+- na página de login, deve ser possível escolher o idioma usando as respectivas bandeirinhas. Pelo menos devem ser suportados os seguintes idiomas: Standard Arabic, Bengali, Mandarin, German, English, Filipino, French, Hindi, Indonesian, Italian, Javanese, Japanese, Korean, Malayalam, Western Panjabi, Polish, Portuguese, Russian, Spanish, Tamil, Turkish, Urdu, Vietnamese. Necessariamente, utilize um pacote de internacionalização para implementar as traduções, como este aqui: flutter_localization.
+
+- seguem problemas identificados em vários trabalhos entregues. a próxima versão não deve conter nenhum dos seguintes problemas.
+
+- um leaderboard público na página inicial. deve conter abas para cada nível de dificuldade e o ranking com as pessoas que conseguiram maior pontuação, um top 10. os top 1 2 e 3 devem ter medalhas de ouro, prata e bronze.
+
+Estudantes de DDM,
+ 
+há problemas em alguns aplicativos que, necessariamente, devem ser corrigidos por que senão sequer consigo dar nota: 
+- o Firebase não me deixa logar pois o website não está na lista de endereços web permitidos para usar o aplicativo. A mensagem é "This domain is not authorized for OAuth operatios for ...";
+- o aplicativo pede login e senha mas não há como criar uma conta.
+- há aplicativos que exigem a aprovação do "owner" para entrar no aplicativo. 
+ 
+ 
+Os problemas acima e os descritos abaixo devem ser corrigido até a próxima segunda-feira dia 23 às 22h, sem perda de nota. Os problemas acima impedem a correção e os problemas abaixo diminuem a nota do trabalho.
+ 
+- alguns aplicativos estão quase impossíveis de usar pois são completamente não intuitivos. Não há como dar uma nota razoável em um aplicativo que não consigo usar.
+- deve ser possível logar usando o gmail, como está nas especificações
+- ele deve permitir expressões compostas, como no aplicativo original:
+      --(sqrt3(-(3!-sqrt(8))) + 7!! = sqrt3(sqrt2(8!))
+  a expressão acima se inicia com dois menos unários
+      sqrt(sqrt(-(2-6)!!)!) = (sqrt 8)*1!
+  
+  Muitos trabalhos não permitem isto. Sempre deve ser possível inserir um novo operador ou delimitador (como parênteses ou |) entre dois outros delimitadores. Isto está sendo cobrado pois isto é permitido no aplicativo original.
+ 
+- o aplicativo original segue uma ordem de precedência: 
+. O * e / têm maior precedência do que + e - binários. 
+. sqrt e sqrt3 se aplicam apenas ao número que está na frente, exceto se houver parênteses 
+. ! se aplica apenas ao número que o precede, a menos de parênteses
+. o - unário se aplica apenas ao número ou expressão que o segue, a menos de parênteses
+ 
+Então, os cálculos abaixo estão corretos
+      1+2*3 = 7, que é 1 + (2*3) = 7
+  sqrt 8 ! + 0 = 1 + 1, que é (sqrt 8)! + 0 = 1 + 1
+  2*3! = 8 + 4, que é 2*(3!) = 8 + 4
+  -2 + 2 = 0 + 0, que é  (-2) + 2 = 0 + 0
+  --2 + 0! = 3 + 0, que é (-(-2)) + 0! = 3 + 0
+  -(-2 + 5) = 4 - 7
+ 
+- há problemas de usuabilidade em vários aplicativos. Por exemplo, alguns deixaram uma bolinha com + dentro sinalizando que ali poderia ser colocado alguma coisa como um operador. Mas pode ser colocado mais do que um operador, mas sempre do lado direito. E o + confunde, pois a intensão não é que apenas o + pode ser colocado, mas qualquer operador. Confuso.
+ 
+- outro problema de usabilidade: um aplicativo que coloca o operador em um botão e, ao lado, dentro do botão, um x para apagar o botão.
+ 
+- não encontrei, em alguns aplicativos, o botão de "verificar" e, aparentemente, não verificam automaticamente a resposta quando ela está certa. 
+ 
+- em geral, quando o usuário clica em "verificar", a reação do aplicativo de que está certa é muito rápida, o usuário pode nem saber se acertou.
+ 
+- após o usuário clicar no botão verificar e a fórmula está errada, não limpe os operadores. Permita que o usuário continue onde ele estava.
+ 
+- peça a algum colega que nunca usou o seu aplicativo para testá-lo, pois a lista de problemas de usabilidade dada acima não é exaustiva.
+ 
+- muitos aplicativos não possuem alguma das características obrigatórias do aplicativo, como guardar os números que o usuário já resolveu.
+ 

@@ -47,6 +47,7 @@ class MathEvaluator {
       return EvaluationResult(
         isValid: false,
         isSolved: false,
+        errorMessage: 'invalid_structure',
         latex: latex,
       );
     }
@@ -55,6 +56,7 @@ class MathEvaluator {
       return EvaluationResult(
         isValid: false,
         isSolved: false,
+        errorMessage: 'need_operator',
         latex: latex,
       );
     }
@@ -83,6 +85,7 @@ class MathEvaluator {
       return EvaluationResult(
         isValid: false,
         isSolved: false,
+        errorMessage: 'need_equals',
         latex: latex,
       );
     }
@@ -102,6 +105,7 @@ class MathEvaluator {
         return EvaluationResult(
           isValid: false,
           isSolved: false,
+          errorMessage: 'both_sides_required',
           latex: latex,
         );
       }
@@ -132,6 +136,7 @@ class MathEvaluator {
         isSolved: solved,
         lhsValue: segmentValues.first,
         rhsValue: segmentValues.last,
+        errorMessage: solved ? null : 'unequal_sides',
         latex: latex,
       );
     } on MathException catch (e) {
@@ -212,8 +217,26 @@ class MathEvaluator {
     if (digits.length > 3) tokens.add(digits[3]);
     if (slots.length > 4) tokens.addAll(slots[4]);
 
+    return _tokensToLatex(tokens);
+  }
+
+  static int _findMatchingParen(List<dynamic> tokens, int openIdx) {
+    int depth = 0;
+    for (int j = openIdx; j < tokens.length; j++) {
+      if (tokens[j] == OperatorToken.parenOpen) {
+        depth++;
+      } else if (tokens[j] == OperatorToken.parenClose) {
+        depth--;
+        if (depth == 0) return j;
+      }
+    }
+    return -1;
+  }
+
+  static String _tokensToLatex(List<dynamic> tokens) {
     final buffer = StringBuffer();
     int openBraces = 0;
+    int openParens = 0;
     int openAbs = 0;
     int openFloor = 0;
     int openCeil = 0;
@@ -302,11 +325,21 @@ class MathEvaluator {
             i++;
             break;
           case OperatorType.divide:
-            buffer.write(r' \div ');
+            buffer.write('/');
             i++;
             break;
           case OperatorType.equals:
             buffer.write(' = ');
+            i++;
+            break;
+          case OperatorType.parenOpen:
+            buffer.write('(');
+            openParens++;
+            i++;
+            break;
+          case OperatorType.parenClose:
+            buffer.write(')');
+            if (openParens > 0) openParens--;
             i++;
             break;
           case OperatorType.absOpen:
@@ -348,6 +381,10 @@ class MathEvaluator {
       }
     }
 
+    while (openParens > 0) {
+      buffer.write(')');
+      openParens--;
+    }
     while (openAbs > 0) {
       buffer.write(r'\right|');
       openAbs--;
@@ -366,43 +403,6 @@ class MathEvaluator {
     }
 
     return buffer.toString();
-  }
-
-  static int _findMatchingParen(List<dynamic> tokens, int openIdx) {
-    int depth = 0;
-    for (int j = openIdx; j < tokens.length; j++) {
-      if (tokens[j] == OperatorToken.parenOpen) {
-        depth++;
-      } else if (tokens[j] == OperatorToken.parenClose) {
-        depth--;
-        if (depth == 0) return j;
-      }
-    }
-    return -1;
-  }
-
-  static String _tokensToLatex(List<dynamic> tokens) {
-    final b = StringBuffer();
-    for (final t in tokens) {
-      if (t is int) {
-        b.write(t);
-      } else if (t is OperatorToken) {
-        switch (t.type) {
-          case OperatorType.multiply:
-            b.write(r' \times ');
-            break;
-          case OperatorType.divide:
-            b.write(r' \div ');
-            break;
-          case OperatorType.power:
-            b.write('^');
-            break;
-          default:
-            b.write(t.latex);
-        }
-      }
-    }
-    return b.toString();
   }
 }
 
@@ -513,9 +513,26 @@ class _Parser {
       _checkLimit(val);
       return val;
     }
+
+    return _parsePostfix();
+  }
+
+  double _parsePostfix() {
+    double value = _parseRootOrPrimary();
+
+    while (_current == OperatorToken.factorial) {
+      _consume();
+      value = _factorial(value);
+      _checkLimit(value);
+    }
+
+    return value;
+  }
+
+  double _parseRootOrPrimary() {
     if (_current == OperatorToken.sqrt) {
       _consume();
-      final inner = _parseUnary();
+      final inner = _parseRootOrPrimary();
       if (inner < 0) {
         throw const MathException(
           'square_root_domain',
@@ -528,7 +545,7 @@ class _Parser {
     }
     if (_current == OperatorToken.cbrt) {
       _consume();
-      final inner = _parseUnary();
+      final inner = _parseRootOrPrimary();
       final result = inner < 0
           ? -math.pow(-inner, 1.0 / 3.0).toDouble()
           : math.pow(inner, 1.0 / 3.0).toDouble();
@@ -536,16 +553,7 @@ class _Parser {
       return result;
     }
 
-    // Now parse primary, then check postfix factorial
-    double primary = _parsePrimary();
-
-    while (_current == OperatorToken.factorial) {
-      _consume();
-      primary = _factorial(primary);
-      _checkLimit(primary);
-    }
-
-    return primary;
+    return _parsePrimary();
   }
 
   double _parsePrimary() {

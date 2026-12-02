@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_ui_localizations/firebase_ui_localizations.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -63,10 +64,22 @@ class SuperWeberApp extends ConsumerWidget {
       locale: themeState.locale,
       localizationsDelegates: const [
         AppLocalizations.delegate,
-        FirebaseUILocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        _FallbackDelegate<FirebaseUILocalizations>(
+          FirebaseUILocalizations.delegate,
+          Locale('en'),
+        ),
+        _FallbackDelegate<MaterialLocalizations>(
+          GlobalMaterialLocalizations.delegate,
+          Locale('id'),
+        ),
+        _FallbackDelegate<WidgetsLocalizations>(
+          GlobalWidgetsLocalizations.delegate,
+          Locale('id'),
+        ),
+        _FallbackDelegate<CupertinoLocalizations>(
+          GlobalCupertinoLocalizations.delegate,
+          Locale('id'),
+        ),
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
@@ -82,4 +95,23 @@ class SuperWeberApp extends ConsumerWidget {
       },
     );
   }
+}
+
+class _FallbackDelegate<T> extends LocalizationsDelegate<T> {
+  final LocalizationsDelegate<T> inner;
+  final Locale fallbackLocale;
+
+  const _FallbackDelegate(this.inner, this.fallbackLocale);
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<T> load(Locale locale) {
+    final target = inner.isSupported(locale) ? locale : fallbackLocale;
+    return inner.load(target);
+  }
+
+  @override
+  bool shouldReload(_FallbackDelegate<T> old) => false;
 }

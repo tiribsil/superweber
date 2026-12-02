@@ -80,7 +80,6 @@
   "advancedDesc": "Division must result in integers.",
   "hardDesc": "Division must result in integers.",
   "historyIntro": "This is Weber.\nLike every cat, his dream is to take over the world.\nBut Weber isn't just any cat, he has superpowers!\nHe can blow up cars using only his mind.\nBut to do that, he needs to turn their license plates into an equation!\nHelp Weber cause destruction with the power of math!",
-  "skip": "Skip",
   "tutorialTitle": "How to Play",
   "tutorialContinue": "Got It!",
   "tutorialPanel1Title": "Equalize",
@@ -90,5 +89,15 @@
   "tutorialPanel3Title": "Gotta go fast!",
   "tutorialPanel3Desc": "Solve it fast before the car hits Weber!",
   "tutorialPanel4Title": "Blast'em all!",
-  "tutorialPanel4Desc": "Destroy as many cars as you can to set the ultimate high score!"
+  "tutorialPanel4Desc": "Destroy as many cars as you can to set the ultimate high score!",
+  "leaderboardTitle": "Public Leaderboard",
+  "leaderboardEmpty": "No scores recorded yet.",
+  "leaderboardPoints": "{score} pts",
+  "@leaderboardPoints": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  }
 }

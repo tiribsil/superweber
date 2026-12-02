@@ -273,5 +273,144 @@ void main() {
       expect(result.isSolved, isFalse);
       expect(result.errorMessage, equals('unequal_sides'));
     });
+
+    test('LaTeX division uses n/m instead of \\frac or \\div', () {
+      final slots = [
+        <OperatorToken>[],
+        [OperatorToken.divide],
+        [OperatorToken.equals],
+        [OperatorToken.plus],
+        <OperatorToken>[],
+      ];
+      final digits = [8, 2, 2, 2];
+
+      final latex = MathEvaluator.generateLatex(slots: slots, digits: digits);
+      expect(latex, contains('8/2'));
+      expect(latex, isNot(contains(r'\frac')));
+      expect(latex, isNot(contains(r'\div')));
+    });
+
+    test('Precedence: 1 + 2 * 3 = 7', () {
+      final slots = [
+        <OperatorToken>[],
+        [OperatorToken.plus],
+        [OperatorToken.multiply],
+        [OperatorToken.equals],
+        <OperatorToken>[],
+      ];
+      final digits = [1, 2, 3, 7];
+
+      final result = MathEvaluator.evaluate(
+        slots: slots,
+        digits: digits,
+        allowFractionalDivision: false,
+      );
+      expect(result.isSolved, isTrue);
+      expect(result.lhsValue, equals(7.0));
+    });
+
+    test('Precedence: sqrt 9 ! + 0 = 3 + 3 ((sqrt 9)! = 6)', () {
+      final slots = [
+        [OperatorToken.sqrt],
+        [OperatorToken.factorial, OperatorToken.plus],
+        [OperatorToken.equals],
+        [OperatorToken.plus],
+        <OperatorToken>[],
+      ];
+      final digits = [9, 0, 3, 3];
+
+      final result = MathEvaluator.evaluate(
+        slots: slots,
+        digits: digits,
+        allowFractionalDivision: false,
+      );
+      expect(result.isSolved, isTrue);
+      expect(result.lhsValue, equals(6.0));
+    });
+
+    test('Precedence: 2 * 3! = 8 + 4', () {
+      final slots = [
+        <OperatorToken>[],
+        [OperatorToken.multiply],
+        [OperatorToken.factorial, OperatorToken.equals],
+        [OperatorToken.plus],
+        <OperatorToken>[],
+      ];
+      final digits = [2, 3, 8, 4];
+
+      final result = MathEvaluator.evaluate(
+        slots: slots,
+        digits: digits,
+        allowFractionalDivision: false,
+      );
+      expect(result.isSolved, isTrue);
+      expect(result.lhsValue, equals(12.0));
+    });
+
+    test('Precedence: --2 + 0! = 3 + 0', () {
+      final slots = [
+        [OperatorToken.minus, OperatorToken.minus],
+        [OperatorToken.plus],
+        [OperatorToken.factorial, OperatorToken.equals],
+        [OperatorToken.plus],
+        <OperatorToken>[],
+      ];
+      final digits = [2, 0, 3, 0];
+
+      final result = MathEvaluator.evaluate(
+        slots: slots,
+        digits: digits,
+        allowFractionalDivision: false,
+      );
+      expect(result.isSolved, isTrue);
+      expect(result.lhsValue, equals(3.0));
+    });
+
+    test('Precedence: -(-2 + 5) = 4 - 7', () {
+      final slots = [
+        [OperatorToken.minus, OperatorToken.parenOpen, OperatorToken.minus],
+        [OperatorToken.plus],
+        [OperatorToken.parenClose, OperatorToken.equals],
+        [OperatorToken.minus],
+        <OperatorToken>[],
+      ];
+      final digits = [2, 5, 4, 7];
+
+      final result = MathEvaluator.evaluate(
+        slots: slots,
+        digits: digits,
+        allowFractionalDivision: false,
+      );
+      expect(result.isSolved, isTrue);
+      expect(result.lhsValue, equals(-3.0));
+    });
+
+    test('Nested compound LaTeX generation balances braces', () {
+      final slots = [
+        [
+          OperatorToken.minus,
+          OperatorToken.minus,
+          OperatorToken.cbrt,
+          OperatorToken.parenOpen,
+          OperatorToken.minus,
+          OperatorToken.parenOpen,
+        ],
+        [OperatorToken.factorial, OperatorToken.minus, OperatorToken.sqrt, OperatorToken.parenOpen],
+        [
+          OperatorToken.parenClose,
+          OperatorToken.parenClose,
+          OperatorToken.parenClose,
+          OperatorToken.equals,
+        ],
+        [OperatorToken.plus],
+        <OperatorToken>[],
+      ];
+      final digits = [3, 8, 1, 1];
+
+      final latex = MathEvaluator.generateLatex(slots: slots, digits: digits);
+      expect('{'.allMatches(latex).length, equals('}'.allMatches(latex).length));
+      expect(latex, contains(r'\sqrt[3]{'));
+      expect(latex, contains(r'\sqrt{8}'));
+    });
   });
 }

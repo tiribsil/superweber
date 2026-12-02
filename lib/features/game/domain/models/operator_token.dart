@@ -55,7 +55,7 @@ class OperatorToken {
   static const divide = OperatorToken(
     type: OperatorType.divide,
     symbol: '/',
-    latex: r'\div',
+    latex: '/',
     label: '÷',
   );
 

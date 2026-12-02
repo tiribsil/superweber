@@ -241,16 +241,19 @@ class GameController extends Notifier<GameState> {
 
     state = state.copyWith(
       isMindDimmed: true,
+      clearError: true,
       solvedPlates: updatedSolved,
     );
 
-    Timer(const Duration(seconds: 1), () {
+    Timer(const Duration(milliseconds: 1500), () {
+      if (_isDisposed) return;
       state = state.copyWith(
         score: state.score + 1,
         isExploding: true,
       );
 
       Timer(const Duration(milliseconds: 1100), () {
+        if (_isDisposed) return;
         _spawnNextCar();
       });
     });
@@ -263,7 +266,7 @@ class GameController extends Notifier<GameState> {
 
   void _saveScoreToCloud() {
     final service = ref.read(firestoreServiceProvider);
-    service.recordFinalScore(state.score);
+    service.recordFinalScore(state.score, difficulty: state.difficulty);
   }
 }
 

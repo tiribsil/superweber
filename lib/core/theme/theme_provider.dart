@@ -46,11 +46,17 @@ class ThemeNotifier extends Notifier<ThemeState> {
       seedColor: Color(
         prefs?.getInt('seed_color') ?? Colors.deepPurple.toARGB32(),
       ),
-      locale: Locale(
-        prefs?.getString('app_locale') ?? 'pt',
-        prefs?.getString('app_country') ?? 'BR',
-      ),
+      locale: _loadLocale(prefs),
     );
+  }
+
+  static Locale _loadLocale(SharedPreferences? prefs) {
+    final lang = prefs?.getString('app_locale') ?? 'pt';
+    final country = prefs?.getString('app_country');
+    if (country != null && country.isNotEmpty) {
+      return Locale(lang, country);
+    }
+    return Locale(lang);
   }
 
   static ThemeMode _loadThemeMode(SharedPreferences? prefs) {
@@ -88,8 +94,10 @@ class ThemeNotifier extends Notifier<ThemeState> {
     state = state.copyWith(locale: loc);
     final prefs = ref.read(sharedPreferencesProvider);
     prefs?.setString('app_locale', loc.languageCode);
-    if (loc.countryCode != null) {
+    if (loc.countryCode != null && loc.countryCode!.isNotEmpty) {
       prefs?.setString('app_country', loc.countryCode!);
+    } else {
+      prefs?.remove('app_country');
     }
   }
 
