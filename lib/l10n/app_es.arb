@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "¡Destruye tantos autos como puedas para lograr el récord!",
   "leaderboardTitle": "Clasificación Pública",
   "leaderboardEmpty": "Aún no hay puntuaciones.",
-  "leaderboardPoints": "{score} pts"
+  "leaderboardPoints": "{score} pts",
+  "skipPlate": "Saltar Matrícula"
 }

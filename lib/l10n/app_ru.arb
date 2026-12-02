@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Уничтожьте как можно больше машин для рекорда!",
   "leaderboardTitle": "Таблица лидеров",
   "leaderboardEmpty": "Пока нет результатов.",
-  "leaderboardPoints": "{score} очк."
+  "leaderboardPoints": "{score} очк.",
+  "skipPlate": "Пропустить номер"
 }

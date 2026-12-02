@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Hancurkan sebanyak mungkin mobil untuk skor tertinggi!",
   "leaderboardTitle": "Papan Peringkat Publik",
   "leaderboardEmpty": "Belum ada skor tercatat.",
-  "leaderboardPoints": "{score} poin"
+  "leaderboardPoints": "{score} poin",
+  "skipPlate": "Lewati Pelat"
 }

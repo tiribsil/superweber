@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Magwasak ng maraming sasakyan para sa mataas na score!",
   "leaderboardTitle": "Pampublikong Leaderboard",
   "leaderboardEmpty": "Wala pang naitalang score.",
-  "leaderboardPoints": "{score} pts"
+  "leaderboardPoints": "{score} pts",
+  "skipPlate": "Laktawan ang Plaka"
 }

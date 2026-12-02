@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "دمّر أكبر عدد ممكن من السيارات لتحقيق أعلى نتيجة!",
   "leaderboardTitle": "لوحة المتصدرين العامة",
   "leaderboardEmpty": "لا توجد نتائج مسجلة بعد.",
-  "leaderboardPoints": "{score} نقطة"
+  "leaderboardPoints": "{score} نقطة",
+  "skipPlate": "تخطي اللوحة"
 }

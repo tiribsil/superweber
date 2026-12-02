@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "उच्चतम स्कोर के लिए जितनी हो सके उतनी कारें नष्ट करें!",
   "leaderboardTitle": "सार्वजनिक लीडरबोर्ड",
   "leaderboardEmpty": "अभी तक कोई स्कोर नहीं।",
-  "leaderboardPoints": "{score} अंक"
+  "leaderboardPoints": "{score} अंक",
+  "skipPlate": "प्लेट छोड़ें"
 }

@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Zniszcz jak najwięcej aut, aby zdobyć rekord!",
   "leaderboardTitle": "Publiczny Ranking",
   "leaderboardEmpty": "Brak zapisanych wyników.",
-  "leaderboardPoints": "{score} pkt"
+  "leaderboardPoints": "{score} pkt",
+  "skipPlate": "Pomiń tablicę"
 }

@@ -535,7 +535,7 @@ class _MindViewState extends ConsumerState<MindView> {
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           IconButton.filledTonal(
-                                            tooltip: l10n.skip,
+                                            tooltip: l10n.skipPlate,
                                             icon: const Icon(Icons.skip_next),
                                             onPressed: () =>
                                                 gameNotifier.skipPlate(),
@@ -562,7 +562,7 @@ class _MindViewState extends ConsumerState<MindView> {
                                               Icons.skip_next,
                                               size: 18,
                                             ),
-                                            label: Text(l10n.skip),
+                                            label: Text(l10n.skipPlate),
                                             onPressed: () =>
                                                 gameNotifier.skipPlate(),
                                           ),

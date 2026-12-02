@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "அதிக மதிப்பெண் பெற பல கார்களை அழிக்கவும்!",
   "leaderboardTitle": "பொது தரவரிசை",
   "leaderboardEmpty": "இன்னும் மதிப்பெண்கள் இல்லை.",
-  "leaderboardPoints": "{score} புள்ளி"
+  "leaderboardPoints": "{score} புள்ளி",
+  "skipPlate": "தட்டைத் தவிர்"
 }

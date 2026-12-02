@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "زیادہ اسکور کے لیے زیادہ سے زیادہ گاڑیاں تباہ کریں!",
   "leaderboardTitle": "عوامی لیڈر بورڈ",
   "leaderboardEmpty": "ابھی کوئی اسکور درج نہیں۔",
-  "leaderboardPoints": "{score} پوائنٹس"
+  "leaderboardPoints": "{score} پوائنٹس",
+  "skipPlate": "پلیٹ چھوڑیں"
 }

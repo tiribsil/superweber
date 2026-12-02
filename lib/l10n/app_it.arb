@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Distruggi più auto possibile per il record!",
   "leaderboardTitle": "Classifica Pubblica",
   "leaderboardEmpty": "Nessun punteggio registrato.",
-  "leaderboardPoints": "{score} pt"
+  "leaderboardPoints": "{score} pt",
+  "skipPlate": "Salta Targa"
 }

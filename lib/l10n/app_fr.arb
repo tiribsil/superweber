@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Détruisez un maximum de voitures pour battre le record !",
   "leaderboardTitle": "Classement Public",
   "leaderboardEmpty": "Aucun score enregistré.",
-  "leaderboardPoints": "{score} pts"
+  "leaderboardPoints": "{score} pts",
+  "skipPlate": "Passer la plaque"
 }

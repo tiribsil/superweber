@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "できるだけ多くの車を破壊してハイスコアを目指そう！",
   "leaderboardTitle": "公開ランキング",
   "leaderboardEmpty": "まだスコアがありません。",
-  "leaderboardPoints": "{score} 点"
+  "leaderboardPoints": "{score} 点",
+  "skipPlate": "プレートをスキップ"
 }

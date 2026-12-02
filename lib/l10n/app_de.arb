@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Zerstöre so viele Autos wie möglich für den Highscore!",
   "leaderboardTitle": "Öffentliche Bestenliste",
   "leaderboardEmpty": "Noch keine Punktzahlen.",
-  "leaderboardPoints": "{score} Pkt."
+  "leaderboardPoints": "{score} Pkt.",
+  "skipPlate": "Schild überspringen"
 }

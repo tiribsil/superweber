@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "최고 점수를 위해 최대한 많은 차를 파괴하세요!",
   "leaderboardTitle": "공개 리더보드",
   "leaderboardEmpty": "아직 기록된 점수가 없습니다.",
-  "leaderboardPoints": "{score} 점"
+  "leaderboardPoints": "{score} 점",
+  "skipPlate": "번호판 건너뛰기"
 }

@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "Phá hủy càng nhiều xe càng tốt để đạt điểm cao nhất!",
   "leaderboardTitle": "Bảng xếp hạng công khai",
   "leaderboardEmpty": "Chưa có điểm nào được ghi nhận.",
-  "leaderboardPoints": "{score} điểm"
+  "leaderboardPoints": "{score} điểm",
+  "skipPlate": "Bỏ qua biển số"
 }

@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "En yüksek skor için olabildiğince çok araba yok et!",
   "leaderboardTitle": "Genel Liderlik Tablosu",
   "leaderboardEmpty": "Henüz kayıtlı skor yok.",
-  "leaderboardPoints": "{score} puan"
+  "leaderboardPoints": "{score} puan",
+  "skipPlate": "Plakayı Atla"
 }

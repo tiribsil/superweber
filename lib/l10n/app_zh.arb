@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "尽可能多地摧毁汽车，创造最高分！",
   "leaderboardTitle": "公开排行榜",
   "leaderboardEmpty": "暂无得分记录。",
-  "leaderboardPoints": "{score} 分"
+  "leaderboardPoints": "{score} 分",
+  "skipPlate": "跳过车牌"
 }

@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "ਸਭ ਤੋਂ ਵੱਧ ਸਕੋਰ ਲਈ ਵੱਧ ਤੋਂ ਵੱਧ ਕਾਰਾਂ ਤਬਾਹ ਕਰੋ!",
   "leaderboardTitle": "ਜਨਤਕ ਲੀਡਰਬੋਰਡ",
   "leaderboardEmpty": "ਅਜੇ ਕੋਈ ਸਕੋਰ ਦਰਜ ਨਹੀਂ।",
-  "leaderboardPoints": "{score} ਅੰਕ"
+  "leaderboardPoints": "{score} ਅੰਕ",
+  "skipPlate": "ਪਲੇਟ ਛੱਡੋ"
 }

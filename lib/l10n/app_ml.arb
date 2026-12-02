@@ -85,5 +85,6 @@
   "tutorialPanel4Desc": "ഉയർന്ന സ്കോറിനായി പരമാവധി കാറുകൾ തകർക്കുക!",
   "leaderboardTitle": "പൊതു ലീഡർബോർഡ്",
   "leaderboardEmpty": "ഇതുവരെ സ്കോറുകളൊന്നുമില്ല.",
-  "leaderboardPoints": "{score} പോയിന്റ്"
+  "leaderboardPoints": "{score} പോയിന്റ്",
+  "skipPlate": "പ്ലേറ്റ് ഒഴിവാക്കുക"
 }
