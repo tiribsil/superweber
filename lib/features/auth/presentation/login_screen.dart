@@ -156,95 +156,35 @@ class LoginScreen extends ConsumerWidget {
             ),
           ),
 
-          // 4. Main Content: Buttons + Public Leaderboard (Responsive for Mobile & Web)
+          // 4. Buttons Section: Centered on mobile, center-right on web
           SafeArea(
-            child: Padding(
-              padding: EdgeInsets.only(
-                top: isMobile ? 105 : 190 * scale,
-                bottom: isMobile ? 64 : 60 * scale,
-                left: isMobile ? 16 : 36 * scale,
-                right: isMobile ? 16 : 36 * scale,
+            child: Align(
+              alignment: isMobile
+                  ? const Alignment(0, 0.45)
+                  : const Alignment(0.65, 0.15),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 16,
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isMobile ? 500 : 500 * scale,
+                  ),
+                  child: _buildMenuButtons(
+                    context,
+                    ref,
+                    l10n,
+                    themeState.locale.languageCode,
+                    soundEnabled,
+                    soundNotifier,
+                    emailProvider,
+                    googleProvider,
+                    scale,
+                    isMobile,
+                  ),
+                ),
               ),
-              child: isMobile
-                  ? SingleChildScrollView(
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 500),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              _buildMenuButtons(
-                                context,
-                                ref,
-                                l10n,
-                                themeState.locale.languageCode,
-                                soundEnabled,
-                                soundNotifier,
-                                emailProvider,
-                                googleProvider,
-                                scale,
-                                isMobile,
-                              ),
-                              const SizedBox(height: 18),
-                              _PublicLeaderboardCard(
-                                l10n: l10n,
-                                scale: scale,
-                                maxHeight: 340,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    )
-                  : Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          flex: 5,
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxWidth: 520 * scale.clamp(0.85, 1.15),
-                                maxHeight: screenSize.height * 0.62,
-                              ),
-                              child: _PublicLeaderboardCard(
-                                l10n: l10n,
-                                scale: scale,
-                                maxHeight: screenSize.height * 0.6,
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 28 * scale),
-                        Expanded(
-                          flex: 5,
-                          child: Align(
-                            alignment: Alignment.centerRight,
-                            child: SingleChildScrollView(
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: 500 * scale,
-                                ),
-                                child: _buildMenuButtons(
-                                  context,
-                                  ref,
-                                  l10n,
-                                  themeState.locale.languageCode,
-                                  soundEnabled,
-                                  soundNotifier,
-                                  emailProvider,
-                                  googleProvider,
-                                  scale,
-                                  isMobile,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
             ),
           ),
 
@@ -346,11 +286,77 @@ class LoginScreen extends ConsumerWidget {
           valueBadge: soundEnabled ? l10n.soundOn : l10n.soundOff,
           onPressed: () => soundNotifier.toggle(),
         ),
+        SizedBox(height: isMobile ? 12 : 20 * scale),
+        _CuteMenuButton(
+          scale: scale,
+          icon: Icons.emoji_events_rounded,
+          title: l10n.leaderboardTitle,
+          backgroundColor: const Color.fromARGB(255, 255, 146, 209),
+          foregroundColor: Colors.white,
+          onPressed: () => _showLeaderboardDialog(context, l10n),
+        ),
       ],
     );
   }
 
   // --- Dialogs ---
+
+  void _showLeaderboardDialog(BuildContext context, AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final screenHeight = MediaQuery.sizeOf(context).height;
+
+    showDialog(
+      context: context,
+      builder: (dialogCtx) => Dialog(
+        backgroundColor: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.emoji_events_rounded,
+                          color: Colors.amber,
+                          size: 26,
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          l10n.leaderboardTitle,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.close_rounded),
+                      onPressed: () => Navigator.of(dialogCtx).pop(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                _PublicLeaderboardCard(
+                  l10n: l10n,
+                  scale: 1.0,
+                  maxHeight: (screenHeight * 0.58).clamp(280.0, 460.0),
+                  embeddedInDialog: true,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   void _showLoginDialog(
     BuildContext context,
@@ -852,11 +858,13 @@ class _PublicLeaderboardCard extends ConsumerWidget {
   final AppLocalizations l10n;
   final double scale;
   final double maxHeight;
+  final bool embeddedInDialog;
 
   const _PublicLeaderboardCard({
     required this.l10n,
     required this.scale,
     required this.maxHeight,
+    this.embeddedInDialog = false,
   });
 
   @override
@@ -868,42 +876,45 @@ class _PublicLeaderboardCard extends ConsumerWidget {
       length: DifficultyLevel.values.length,
       child: Container(
         height: maxHeight,
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface.withValues(alpha: 0.92),
-          borderRadius: BorderRadius.circular(28),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.14),
-              blurRadius: 16,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.emoji_events_rounded,
-                    color: Colors.amber,
-                    size: 24,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.leaderboardTitle,
-                      style: GoogleFonts.gaegu(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.onSurface,
-                      ),
-                    ),
+        decoration: embeddedInDialog
+            ? null
+            : BoxDecoration(
+                color: theme.colorScheme.surface.withValues(alpha: 0.92),
+                borderRadius: BorderRadius.circular(28),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.14),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
                   ),
                 ],
               ),
-            ),
+        child: Column(
+          children: [
+            if (!embeddedInDialog)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 6),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.emoji_events_rounded,
+                      color: Colors.amber,
+                      size: 24,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.leaderboardTitle,
+                        style: GoogleFonts.gaegu(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: theme.colorScheme.onSurface,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             TabBar(
               isScrollable: true,
               tabAlignment: TabAlignment.center,
