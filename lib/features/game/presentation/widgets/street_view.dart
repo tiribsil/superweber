@@ -301,7 +301,7 @@ class _StreetViewState extends ConsumerState<StreetView>
                 // 4. Weber Damage Explosion Overlay (keeps Weber visible underneath)
                 if (gameState.isWeberExploding)
                   Positioned(
-                    left: 14 + carSize * 0.2,
+                    left: 14 + carSize * 0.1,
                     bottom: weberMargin - (carSize * 0.8),
                     child: IgnorePointer(
                       child: Image.asset(
