@@ -214,6 +214,10 @@ class GameController extends Notifier<GameState> {
       evaluation: evaluation,
       clearError: true,
     );
+
+    if (evaluation.isSolved) {
+      _handleWinCondition();
+    }
   }
 
   void clearSlots() {
