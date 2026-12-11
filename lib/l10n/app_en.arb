@@ -91,7 +91,7 @@
   "tutorialPanel3Desc": "Solve it fast before the car hits Weber!",
   "tutorialPanel4Title": "Blast'em all!",
   "tutorialPanel4Desc": "Destroy as many cars as you can to set the ultimate high score!",
-  "leaderboardTitle": "Public Leaderboard",
+  "leaderboardTitle": "Leaderboard",
   "leaderboardEmpty": "No scores recorded yet.",
   "leaderboardPoints": "{score} pts",
   "@leaderboardPoints": {

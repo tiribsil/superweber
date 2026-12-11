@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -121,7 +122,9 @@ class FirestoreService {
           }, SetOptions(merge: true));
         }
       });
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('Failed to record final score: $e');
+    }
   }
 
   Future<List<LeaderboardEntry>> getLeaderboard(
@@ -149,7 +152,8 @@ class FirestoreService {
           difficulty: difficulty,
         );
       }).toList();
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Failed to load leaderboard for ${difficulty.name}: $e');
       return [];
     }
   }

@@ -159,9 +159,12 @@ class _DifficultySelectionScreenState
                     ),
                   ),
                   onPressed: () {
-                    ref
-                        .read(gameControllerProvider.notifier)
-                        .setDifficulty(_selectedDifficulty);
+                    final controller =
+                        ref.read(gameControllerProvider.notifier);
+                    controller.setDifficulty(_selectedDifficulty);
+                    if (ref.read(gameControllerProvider).isGameOver) {
+                      controller.restartRun();
+                    }
                     context.go('/game');
                   },
                   child: Text(

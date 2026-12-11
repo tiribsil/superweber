@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "গাড়ি ওয়েবারকে ধাক্কা দেওয়ার আগেই দ্রুত সমাধান করুন!",
   "tutorialPanel4Title": "সব ধ্বংস করুন!",
   "tutorialPanel4Desc": "সর্বোচ্চ স্কোর গড়তে যত বেশি সম্ভব গাড়ি ধ্বংস করুন!",
-  "leaderboardTitle": "পাবলিক লিডারবোর্ড",
+  "leaderboardTitle": "লিডারবোর্ড",
   "leaderboardEmpty": "এখনো কোনো স্কোর নেই।",
   "leaderboardPoints": "{score} পয়েন্ট",
   "skipPlate": "প্লেট এড়িয়ে যান"

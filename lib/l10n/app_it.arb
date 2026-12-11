@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "Risolvi prima che l'auto colpisca Weber!",
   "tutorialPanel4Title": "Distruggile tutte!",
   "tutorialPanel4Desc": "Distruggi più auto possibile per il record!",
-  "leaderboardTitle": "Classifica Pubblica",
+  "leaderboardTitle": "Classifica",
   "leaderboardEmpty": "Nessun punteggio registrato.",
   "leaderboardPoints": "{score} pt",
   "skipPlate": "Salta Targa"

@@ -279,10 +279,12 @@ class GameController extends Notifier<GameState> {
 
   void _handleWinCondition() {
     final solvedPlate = state.plateString;
+    final nextScore = state.score + 1;
+    final currentDifficulty = state.difficulty;
     final updatedSolved = Set<String>.from(state.solvedPlates)
       ..add(solvedPlate);
 
-    _saveSolvedPlateToCloud(solvedPlate);
+    unawaited(_saveProgressOnWin(solvedPlate, nextScore, currentDifficulty));
 
     state = state.copyWith(
       isMindDimmed: true,
@@ -304,9 +306,14 @@ class GameController extends Notifier<GameState> {
     });
   }
 
-  void _saveSolvedPlateToCloud(String plate) {
+  Future<void> _saveProgressOnWin(
+    String plate,
+    int nextScore,
+    DifficultyLevel difficulty,
+  ) async {
     final service = ref.read(firestoreServiceProvider);
-    service.recordSolvedPlate(plate, state.score);
+    await service.recordSolvedPlate(plate, nextScore);
+    await service.recordFinalScore(nextScore, difficulty: difficulty);
   }
 
   void _saveScoreToCloud() {

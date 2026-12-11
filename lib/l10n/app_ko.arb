@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "차가 웨버를 치기 전에 빨리 푸세요!",
   "tutorialPanel4Title": "모두 날려버리세요!",
   "tutorialPanel4Desc": "최고 점수를 위해 최대한 많은 차를 파괴하세요!",
-  "leaderboardTitle": "공개 리더보드",
+  "leaderboardTitle": "리더보드",
   "leaderboardEmpty": "아직 기록된 점수가 없습니다.",
   "leaderboardPoints": "{score} 점",
   "skipPlate": "번호판 건너뛰기"

@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "車がウェーバーにぶつかる前に素早く解こう！",
   "tutorialPanel4Title": "すべて爆破せよ！",
   "tutorialPanel4Desc": "できるだけ多くの車を破壊してハイスコアを目指そう！",
-  "leaderboardTitle": "公開ランキング",
+  "leaderboardTitle": "ランキング",
   "leaderboardEmpty": "まだスコアがありません。",
   "leaderboardPoints": "{score} 点",
   "skipPlate": "プレートをスキップ"

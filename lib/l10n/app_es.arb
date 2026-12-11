@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "¡Resuélvelo antes de que el auto golpee a Weber!",
   "tutorialPanel4Title": "¡Explota todos!",
   "tutorialPanel4Desc": "¡Destruye tantos autos como puedas para lograr el récord!",
-  "leaderboardTitle": "Clasificación Pública",
+  "leaderboardTitle": "Clasificación",
   "leaderboardEmpty": "Aún no hay puntuaciones.",
   "leaderboardPoints": "{score} pts",
   "skipPlate": "Saltar Matrícula"
