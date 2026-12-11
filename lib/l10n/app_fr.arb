@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "Résolvez vite avant que la voiture ne touche Weber !",
   "tutorialPanel4Title": "Explosez tout !",
   "tutorialPanel4Desc": "Détruisez un maximum de voitures pour battre le record !",
-  "leaderboardTitle": "Classement Public",
+  "leaderboardTitle": "Classement",
   "leaderboardEmpty": "Aucun score enregistré.",
   "leaderboardPoints": "{score} pts",
   "skipPlate": "Passer la plaque"

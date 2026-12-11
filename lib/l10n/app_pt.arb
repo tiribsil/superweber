@@ -91,7 +91,7 @@
   "tutorialPanel3Desc": "Resolva rápido antes que o carro atinja o Weber!",
   "tutorialPanel4Title": "Destrua Tudo!",
   "tutorialPanel4Desc": "Exploda o máximo de carros que conseguir para bater o seu recorde!",
-  "leaderboardTitle": "Ranking Público",
+  "leaderboardTitle": "Ranking",
   "leaderboardEmpty": "Nenhuma pontuação registrada ainda.",
   "leaderboardPoints": "{score} pts"
 }

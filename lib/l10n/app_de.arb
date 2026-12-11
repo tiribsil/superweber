@@ -83,7 +83,7 @@
   "tutorialPanel3Desc": "Löse es schnell, bevor das Auto Weber trifft!",
   "tutorialPanel4Title": "Spreng sie alle!",
   "tutorialPanel4Desc": "Zerstöre so viele Autos wie möglich für den Highscore!",
-  "leaderboardTitle": "Öffentliche Bestenliste",
+  "leaderboardTitle": "Bestenliste",
   "leaderboardEmpty": "Noch keine Punktzahlen.",
   "leaderboardPoints": "{score} Pkt.",
   "skipPlate": "Schild überspringen"
