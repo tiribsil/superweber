@@ -945,6 +945,12 @@ class _MindViewState extends ConsumerState<MindView> {
     );
   }
 
+  String _formatSideValue(double? value) {
+    if (value == null) return '';
+    final normalized = value.abs() < 1e-7 ? 0.0 : value;
+    return normalized.toStringAsFixed(normalized % 1 == 0 ? 0 : 2);
+  }
+
   Widget _buildLatexDisplay(
     BuildContext context,
     AppLocalizations l10n,
@@ -1012,7 +1018,7 @@ class _MindViewState extends ConsumerState<MindView> {
                   ),
                   const SizedBox(width: 6),
                   Text(
-                    '${state.evaluation.lhsValue?.toStringAsFixed(state.evaluation.lhsValue! % 1 == 0 ? 0 : 2) ?? ''} = ${state.evaluation.rhsValue?.toStringAsFixed(state.evaluation.rhsValue! % 1 == 0 ? 0 : 2) ?? ''}',
+                    '${_formatSideValue(state.evaluation.lhsValue)} = ${_formatSideValue(state.evaluation.rhsValue)}',
                     style: const TextStyle(
                       fontSize: 13,
                       color: Colors.green,

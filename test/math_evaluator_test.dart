@@ -412,5 +412,50 @@ void main() {
       expect(latex, contains(r'\sqrt[3]{'));
       expect(latex, contains(r'\sqrt{8}'));
     });
+
+    test('Negative sides equality: 3 - 4 = 1 - 2 (-1 = -1)', () {
+      final slots = [
+        <OperatorToken>[],
+        [OperatorToken.minus],
+        [OperatorToken.equals],
+        [OperatorToken.minus],
+        <OperatorToken>[],
+      ];
+      final digits = [3, 4, 1, 2];
+
+      for (final allowFractional in [false, true]) {
+        final result = MathEvaluator.evaluate(
+          slots: slots,
+          digits: digits,
+          allowFractionalDivision: allowFractional,
+        );
+        expect(result.isValid, isTrue);
+        expect(result.isSolved, isTrue);
+        expect(result.lhsValue, equals(-1.0));
+        expect(result.rhsValue, equals(-1.0));
+        expect(result.errorMessage, isNull);
+      }
+    });
+
+    test('Negative integer division equality: (0 - 6) / 2 = 0 - 3', () {
+      final slots = [
+        [OperatorToken.parenOpen],
+        [OperatorToken.minus],
+        [OperatorToken.parenClose, OperatorToken.divide],
+        [OperatorToken.equals, OperatorToken.minus],
+        <OperatorToken>[],
+      ];
+      final digits = [0, 6, 2, 3];
+
+      final result = MathEvaluator.evaluate(
+        slots: slots,
+        digits: digits,
+        allowFractionalDivision: false,
+      );
+      expect(result.isValid, isTrue);
+      expect(result.isSolved, isTrue);
+      expect(result.lhsValue, equals(-3.0));
+      expect(result.rhsValue, equals(-3.0));
+    });
   });
 }
